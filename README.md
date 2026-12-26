@@ -77,14 +77,32 @@ Oyun geçmişi CSV dosyası olarak dışa aktarılabilmektedir.
 
 Oyunun ana karakteri Elin'dir. Karakter, oyuncunun cevaplarına ve oyun sonucuna göre farklı görsel tepkiler vermektedir.
 
-## Projenin Çalıştırılması
+## Kurulum ve Çalıştırma
 
-1. GitHub üzerinden proje indirilir.
-2. ZorbaligaDurDe.sln dosyası Visual Studio ile açılır.
-3. Gerekli NuGet paketleri geri yüklenir.
-4. Proje derlenir.
-5. Başlat (F5) seçeneği ile oyun çalıştırılır.
-6. Yeni kullanıcı kaydı oluşturularak oyuna giriş yapılır.
+1. Projeyi GitHub üzerinden ZIP olarak indirin.
+2. ZIP dosyasını çıkartın.
+3. ZorbaligaDurDe.sln dosyasını Visual Studio ile açın.
+4. .NET Framework 4.8'in kurulu olduğundan emin olun.
+5. NuGet paketlerini geri yükleyin.
+6. Projeyi F5 tuşuyla çalıştırın.
+
+### SQLite Bağlantı Sorunu ve Çözümü
+
+SQLite.Interop.dll hatası alınması durumunda,
+Visual Studio üzerinden Araçlar > NuGet Paket Yöneticisi >
+Paket Yöneticisi Konsolu açılmalıdır.
+
+Aşağıdaki komut çalıştırılmalıdır:
+
+```powershell
+Update-Package System.Data.SQLite.Core -Reinstall
+```
+
+Ardından proje Ctrl + Shift + B ile derlenmeli
+ve F5 ile yeniden çalıştırılmalıdır.
+
+SQLite veritabanı uygulama tarafından otomatik olarak oluşturulur.
+Ayrıca bir veritabanı sunucusu kurulması gerekmez.
 
 ## Geliştirici
 
